@@ -1,0 +1,12 @@
+# Created by Orchestrator. Ignores app runtime artifacts and local env files.
+.orch-ui/
+.remember/
+.serena/
+.env
+.env
+node_modules/
+dist/
+prisma/dev.db
+prisma/dev.db-journal
+.orchestration/runs/
+.orchestration/previews/

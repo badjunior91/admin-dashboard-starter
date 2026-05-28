@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #f7f8fa;
+  color: #15202b;
+}
+
+html.dark body {
+  background: #020617;
+  color: #f1f5f9;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(18px) translateY(-8px) scale(0.96);
+  }
+
+  62% {
+    transform: translateX(-4px) translateY(0) scale(1.01);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0) translateY(0) scale(1);
+  }
+}
+
+@keyframes toast-out {
+  from {
+    opacity: 1;
+    transform: translateX(0) translateY(0) scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateX(14px) translateY(-8px) scale(0.96);
+  }
+}
+
+@keyframes toast-progress {
+  from {
+    width: 100%;
+  }
+
+  to {
+    width: 0%;
+  }
+}
+
+.animate-toast-in {
+  animation: toast-in 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-toast-out {
+  animation: toast-out 220ms cubic-bezier(0.7, 0, 0.84, 0) both;
+}
+
+.animate-toast-progress {
+  animation: toast-progress 2600ms linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-toast-in,
+  .animate-toast-out,
+  .animate-toast-progress {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+}
